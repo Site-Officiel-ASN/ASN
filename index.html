@@ -3016,9 +3016,16 @@ Seule l'application impartiale du droit international et le rejet des fanatismes
                 <input type="text" id="edit-article-image2" placeholder="https://zupimages.net/up/..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-sky-500 font-mono">
             </div>
 
-            <div class="flex justify-end gap-3 pt-2">
-                <button onclick="closeArticleEditor()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">Annuler</button>
-                <button onclick="saveArticleChanges()" class="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md transition-all">Enregistrer les modifications</button>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button type="button" onclick="deleteCurrentArticle()" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-trash"></i>
+                    <span>Supprimer cet article</span>
+                </button>
+
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="closeArticleEditor()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">Annuler</button>
+                    <button type="button" onclick="saveArticleChanges()" class="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md transition-all">Enregistrer les modifications</button>
+                </div>
             </div>
         </div>
     </div>
@@ -4505,6 +4512,38 @@ Seule l'application impartiale du droit international et le rejet des fanatismes
                     openVoletDetail(voletId);
                 }
             }
+        }
+
+function deleteCurrentArticle() {
+            const voletId = document.getElementById('edit-volet-id').value;
+            const articleId = document.getElementById('edit-article-id').value;
+            const articleTitle = document.getElementById('edit-article-title').value || "cet article";
+
+            const confirmation = confirm(`Voulez-vous vraiment supprimer définitivement l'article « ${articleTitle} » ?`);
+            if (!confirmation) return;
+
+            const volet = programVolets.find(v => v.id === voletId);
+            if (!volet || !Array.isArray(volet.articles)) return;
+
+            volet.articles = volet.articles.filter(a => a.id !== articleId);
+
+            // Nettoie aussi l'état "lu" si l'article était coché
+            const globalId = `${voletId}_${articleId}`;
+            if (typeof readArticles !== 'undefined' && readArticles.has(globalId)) {
+                readArticles.delete(globalId);
+                if (typeof saveReadArticlesState === 'function') {
+                    saveReadArticlesState();
+                }
+            }
+
+            localStorage.setItem('asn_program_data', JSON.stringify(programVolets));
+            closeArticleEditor();
+
+            if (typeof updateProgressBar === 'function') updateProgressBar();
+            if (typeof renderVoletsGrid === 'function') renderVoletsGrid();
+            if (typeof openVoletDetail === 'function') openVoletDetail(voletId);
+
+            alert("Article supprimé. Pensez à publier sur GitHub pour enregistrer la suppression en ligne.");
         }
 
         function sanitizeText(str) {
