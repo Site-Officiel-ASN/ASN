@@ -1802,6 +1802,93 @@
   .fade-leave-to[data-v-5784ed69] {
     opacity: 0;
 }
+</style><link href="chrome-extension://lelehponoadknmgbnmgkcniabpopckme/assets/injector.css" rel="stylesheet" charset="utf-8"><style type="text/css">
+#arrow[data-v-20b7fd4a],
+  #arrow[data-v-20b7fd4a]::before {
+    transition: background 250ms ease-in-out;
+    position: absolute;
+    width: calc(10px - var(--popper-theme-border-width, 0px));
+    height: calc(10px - var(--popper-theme-border-width, 0px));
+    box-sizing: border-box;
+    background: var(--popper-theme-background-color);
+}
+#arrow[data-v-20b7fd4a] {
+    visibility: hidden;
+}
+#arrow[data-v-20b7fd4a]::before {
+    visibility: visible;
+    content: "";
+    transform: rotate(45deg);
+}
+
+  /* Top arrow */
+.popper[data-popper-placement^="top"] > #arrow[data-v-20b7fd4a] {
+    bottom: -5px;
+}
+.popper[data-popper-placement^="top"] > #arrow[data-v-20b7fd4a]::before {
+    border-right: var(--popper-theme-border-width)
+      var(--popper-theme-border-style) var(--popper-theme-border-color);
+    border-bottom: var(--popper-theme-border-width)
+      var(--popper-theme-border-style) var(--popper-theme-border-color);
+}
+
+  /* Bottom arrow */
+.popper[data-popper-placement^="bottom"] > #arrow[data-v-20b7fd4a] {
+    top: -5px;
+}
+.popper[data-popper-placement^="bottom"] > #arrow[data-v-20b7fd4a]::before {
+    border-left: var(--popper-theme-border-width)
+      var(--popper-theme-border-style) var(--popper-theme-border-color);
+    border-top: var(--popper-theme-border-width)
+      var(--popper-theme-border-style) var(--popper-theme-border-color);
+}
+
+  /* Left arrow */
+.popper[data-popper-placement^="left"] > #arrow[data-v-20b7fd4a] {
+    right: -5px;
+}
+.popper[data-popper-placement^="left"] > #arrow[data-v-20b7fd4a]::before {
+    border-right: var(--popper-theme-border-width)
+      var(--popper-theme-border-style) var(--popper-theme-border-color);
+    border-top: var(--popper-theme-border-width)
+      var(--popper-theme-border-style) var(--popper-theme-border-color);
+}
+
+  /* Right arrow */
+.popper[data-popper-placement^="right"] > #arrow[data-v-20b7fd4a] {
+    left: -5px;
+}
+</style><style type="text/css">
+.inline-block[data-v-5784ed69] {
+    display: inline-block;
+}
+.popper[data-v-5784ed69] {
+    transition: background 250ms ease-in-out;
+    background: var(--popper-theme-background-color);
+    padding: var(--popper-theme-padding);
+    color: var(--popper-theme-text-color);
+    border-radius: var(--popper-theme-border-radius);
+    border-width: var(--popper-theme-border-width);
+    border-style: var(--popper-theme-border-style);
+    border-color: var(--popper-theme-border-color);
+    box-shadow: var(--popper-theme-box-shadow);
+    z-index: var(--c81fc0a4);
+}
+.popper[data-v-5784ed69]:hover,
+  .popper:hover > #arrow[data-v-5784ed69]::before {
+    background: var(--popper-theme-background-color-hover);
+}
+.inline-block[data-v-5784ed69] {
+    display: inline-block;
+}
+.fade-enter-active[data-v-5784ed69],
+  .fade-leave-active[data-v-5784ed69] {
+    transition: opacity 0.2s ease;
+}
+.fade-enter-from[data-v-5784ed69],
+  .fade-leave-to[data-v-5784ed69] {
+    opacity: 0;
+}
 </style><link href="chrome-extension://lelehponoadknmgbnmgkcniabpopckme/assets/injector.css" rel="stylesheet" charset="utf-8"></head>
 <body class="text-slate-800 flex flex-col min-h-screen" style="overflow: auto;">
 
@@ -3142,10 +3229,20 @@ Seule l'application impartiale du droit international et le rejet des fanatismes
                     <p class="text-sm text-slate-600 mb-6">Sauras-tu trouver la région à laquelle appartient ce territoire ? Lis la description et clique sur la bonne écorégion parmi les choix proposés.</p>
                     
                     <div id="game-container">
-                        <h2>🎉 Jeu terminé !</h2>
-                        <p style="font-size: 1.2rem; margin-top: 1rem;">Votre score final est de <strong>20 / 20</strong>.</p>
-                        <button class="btn" onclick="restartGame()" style="background: #0284c7; color: white; padding: 0.75rem 1.5rem; border-radius: 0.75rem; font-weight: 700; border: none; cursor: pointer; margin-top: 1rem;">Recommencer le jeu</button>
+                    <div class="score-board score-board-anchor" id="score-display">Question 1 / 20 | Score : 0</div>
+                    <div class="game-card">
+                        <div class="question-text" id="q-title">Camargue</div>
+                        <p id="q-desc" class="text-sm text-slate-700">Terre de sel, de lumière et d'immenses zones humides, elle est célèbre pour ses manades, ses chevaux blancs, ses taureaux sauvages et ses colonies de flamants roses qui peuplent les étangs.</p>
                     </div>
+                    <h3 class="text-base font-bold text-slate-900 mt-6 mb-2">Référence visuelle de la carte :</h3>
+                    <div class="map-container">
+                        <img src="https://zupimages.net/up/26/35/10e4.png" alt="Carte des écorégions">
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mt-6 mb-2">Choisis l'écorégion correspondante :</h3>
+                    <div class="ecoregions-grid" id="eco-options"><button class="eco-btn">Adour-Landes</button><button class="eco-btn">Val de Seine</button><button class="eco-btn">Nord-Manche</button><button class="eco-btn">Île-de-France</button><button class="eco-btn">Vallée Rhodanienne</button><button class="eco-btn">Dordogne-Atlantique</button><button class="eco-btn">Haute-Alpine</button><button class="eco-btn">Corse</button><button class="eco-btn">Bretagne-Normandie</button><button class="eco-btn">Midi-Méditerranée</button><button class="eco-btn">Garonnie</button><button class="eco-btn">Pays de Loire</button></div>
+                    <div id="game-feedback"></div>
+                    <button id="next-btn" class="btn btn-next" onclick="nextQuestion()" style="display: none;">Question suivante ➔</button>
+                </div>
 
                     <hr style="margin: 3rem 0; border: 0; border-top: 1px solid #cbd5e1;">
 
@@ -5765,4 +5862,5 @@ function purgerImagesProgrammeUniquement() {
 <ebc-ext-toolbar></ebc-ext-toolbar><div id="as9rrsg2jw"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="adbnbhuqfb"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="a3qmt4w2cu"></div>
 <ebc-ext-toolbar></ebc-ext-toolbar><div id="atcwk97zy4"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="aaqxnft6qi"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="a9r7wzumss"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="anrax7eink"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="a26v14tw2q"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="a29chvga1x"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="af5qcbr54m"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="a3fzq4u1gd"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="ac18guk8j6"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="asjli1s2zp"></div>
 <ebc-ext-toolbar></ebc-ext-toolbar><div id="a4uay3ccpk"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="asuqgz2q4t"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="a9fzypukxs"></div><ebc-ext-toolbar></ebc-ext-toolbar><div id="a0rrjirsgn"></div>
-</body><ebc-ext-toolbar></ebc-ext-toolbar><div id="abxbxt10cu"></div></html>
+<ebc-ext-toolbar></ebc-ext-toolbar><div id="abxbxt10cu"></div>
+</body><ebc-ext-toolbar></ebc-ext-toolbar><div id="agy2if8whk"></div></html>
